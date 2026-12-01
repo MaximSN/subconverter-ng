@@ -789,17 +789,17 @@
             <label style="display:flex; gap:6px; align-items:center; margin:0;"><input type="checkbox" id="provider" style="width:auto;"> Включить вывод proxy-provider</label>
             <label style="display:flex; gap:6px; align-items:center; margin:0;">Provider Интервал обновления (сек.) <input type="text" id="provider_interval" placeholder="86400" style="width:110px;"></label>
           </div>
-          <p class="hint" id="providerHint" hidden>provider Режим下节点由客户端直接向机场拉取：emoji、改名、fdn、去重都不生效，且只有 mihomo（Clash.Meta）内核能读这份配置。</p>
+          <p class="hint" id="providerHint" hidden>В режиме provider клиент загружает узлы напрямую с сервера подписки. emoji, переименование, fdn и удаление дубликатов не применяются; конфигурацию поддерживает только mihomo (Clash.Meta).</p>
         </div>
 
         <div class="field">
           <label for="include">Белый список узлов include <span class="opt">Необязательно · регулярное выражение для имён узлов; оставить только совпадения. Переопределяет include_remarks внешней конфигурации</span></label>
-          <input type="text" id="include" placeholder="(?i)(港|HK)">
+          <input type="text" id="include" placeholder="(?i)(Гонконг|HK)">
         </div>
 
         <div class="field">
           <label for="exclude">Чёрный список узлов exclude <span class="opt">Необязательно · регулярное выражение для имён узлов; исключить совпадения. Переопределяет exclude_remarks внешней конфигурации</span></label>
-          <input type="text" id="exclude" placeholder="(?i)(弃用)|(更新)|(到период)|(流量)|(套餐)|(官网)">
+          <input type="text" id="exclude" placeholder="(?i)(устарело)|(обновление)|(истекает)|(трафик)|(тариф)|(сайт)">
         </div>
 
         <div class="field">
@@ -828,12 +828,12 @@
           <input type="text" id="exclude_protocol" placeholder="hysteria2, tuic">
         </div>
 
-        <button type="submit" class="go" id="genBtn">生成Ссылка подписки</button>
+        <button type="submit" class="go" id="genBtn">Создать ссылку подписки</button>
       </form>
 
       <div class="result" id="result">
         <div class="field" style="margin:0">
-          <label>生成的Ссылка подписки</label>
+          <label>Сгенерированная ссылка подписки</label>
           <div class="out-wrap">
             <textarea id="output" readonly></textarea>
           </div>
@@ -847,12 +847,12 @@
               <div class="qr-code-wrapper" id="qrBox" title="Импорт по QR-коду"></div>
               <div class="qr-meta">
                 <div class="qr-title">📱 Сканируйте QR-код в мобильном клиенте</div>
-                <div class="qr-desc">支持 Shadowrocket、Clash、Sing-box、Loon、Quantumult X 等直接扫码识别Ссылка подписки</div>
+                <div class="qr-desc">Ссылка распознаётся сканированием в Shadowrocket, Clash, Sing-box, Loon, Quantumult X и других клиентах</div>
               </div>
             </div>
           </div>
 
-          <p class="hint">Вставьте ссылку выше в URL конфигурации клиента или отсканируйте QR-код в мобильном приложении.<br>Shadowrocket 首页Добавить подписку推荐选 <code>clash</code> 格式；若生成 <code>shadowrocket</code> Конфигурацию shadowrocket добавляйте на вкладке «Конфигурация» внизу приложения.</p>
+          <p class="hint">Вставьте ссылку выше в URL конфигурации клиента или отсканируйте QR-код в мобильном приложении.<br>На главной странице Shadowrocket для добавления подписки рекомендуется формат <code>clash</code>. Конфигурацию <code>shadowrocket</code> импортируйте на вкладке «Конфигурация» внизу приложения.</p>
         </div>
       </div>
     </div>
@@ -873,7 +873,7 @@
       <div class="empty-state hidden" id="emptyState">
         <div class="icon">📦</div>
         <p>Пока нет сохранённых подписок.<br>Нажмите выше «<strong>+ Добавить подписку</strong>」Укажите срок действия, дату сброса трафика, сайт и стоимость — управляйте подписками и конвертируйте их в один клик.</p>
-        <button type="button" class="btn-sub-primary" id="btnEmptyAdd">+ 添加第一подписок</button>
+        <button type="button" class="btn-sub-primary" id="btnEmptyAdd">+ Добавить первую подписку</button>
       </div>
 
       <!-- Subscriptions Card List -->
@@ -907,7 +907,7 @@
       <input type="text" id="subName" placeholder="Например: основной тариф, резервный канал" required>
     </div>
     <div class="field">
-      <label for="subUrl">Ссылка подписки或节点链接 <span style="color:var(--danger)">*</span></label>
+      <label for="subUrl">Ссылка подписки или ссылка узла <span style="color:var(--danger)">*</span></label>
       <textarea id="subUrl" placeholder="https://... или vless://... (можно несколько, каждая с новой строки)" style="min-height:76px" required></textarea>
     </div>
     <div class="dialog-form-grid">
@@ -923,37 +923,37 @@
         <label for="subResetDay">День сброса трафика <span class="opt">Необязательно</span></label>
         <select id="subResetDay">
           <option value="">Не задано / без фиксированной даты</option>
-          <option value="1">每мес. 1 日</option>
-          <option value="2">每мес. 2 日</option>
-          <option value="3">每мес. 3 日</option>
-          <option value="4">每мес. 4 日</option>
-          <option value="5">每мес. 5 日</option>
-          <option value="6">每мес. 6 日</option>
-          <option value="7">每мес. 7 日</option>
-          <option value="8">每мес. 8 日</option>
-          <option value="9">每мес. 9 日</option>
-          <option value="10">每мес. 10 日</option>
-          <option value="11">每мес. 11 日</option>
-          <option value="12">每мес. 12 日</option>
-          <option value="13">每мес. 13 日</option>
-          <option value="14">每мес. 14 日</option>
-          <option value="15">每мес. 15 日</option>
-          <option value="16">每мес. 16 日</option>
-          <option value="17">每мес. 17 日</option>
-          <option value="18">每мес. 18 日</option>
-          <option value="19">每мес. 19 日</option>
-          <option value="20">每мес. 20 日</option>
-          <option value="21">每мес. 21 日</option>
-          <option value="22">每мес. 22 日</option>
-          <option value="23">每мес. 23 日</option>
-          <option value="24">每мес. 24 日</option>
-          <option value="25">每мес. 25 日</option>
-          <option value="26">每мес. 26 日</option>
-          <option value="27">每мес. 27 日</option>
-          <option value="28">每мес. 28 日</option>
-          <option value="29">每мес. 29 日</option>
-          <option value="30">每мес. 30 日</option>
-          <option value="31">每мес. 31 日</option>
+          <option value="1">Каждого месяца, 1-го числа</option>
+          <option value="2">Каждого месяца, 2-го числа</option>
+          <option value="3">Каждого месяца, 3-го числа</option>
+          <option value="4">Каждого месяца, 4-го числа</option>
+          <option value="5">Каждого месяца, 5-го числа</option>
+          <option value="6">Каждого месяца, 6-го числа</option>
+          <option value="7">Каждого месяца, 7-го числа</option>
+          <option value="8">Каждого месяца, 8-го числа</option>
+          <option value="9">Каждого месяца, 9-го числа</option>
+          <option value="10">Каждого месяца, 10-го числа</option>
+          <option value="11">Каждого месяца, 11-го числа</option>
+          <option value="12">Каждого месяца, 12-го числа</option>
+          <option value="13">Каждого месяца, 13-го числа</option>
+          <option value="14">Каждого месяца, 14-го числа</option>
+          <option value="15">Каждого месяца, 15-го числа</option>
+          <option value="16">Каждого месяца, 16-го числа</option>
+          <option value="17">Каждого месяца, 17-го числа</option>
+          <option value="18">Каждого месяца, 18-го числа</option>
+          <option value="19">Каждого месяца, 19-го числа</option>
+          <option value="20">Каждого месяца, 20-го числа</option>
+          <option value="21">Каждого месяца, 21-го числа</option>
+          <option value="22">Каждого месяца, 22-го числа</option>
+          <option value="23">Каждого месяца, 23-го числа</option>
+          <option value="24">Каждого месяца, 24-го числа</option>
+          <option value="25">Каждого месяца, 25-го числа</option>
+          <option value="26">Каждого месяца, 26-го числа</option>
+          <option value="27">Каждого месяца, 27-го числа</option>
+          <option value="28">Каждого месяца, 28-го числа</option>
+          <option value="29">Каждого месяца, 29-го числа</option>
+          <option value="30">Каждого месяца, 30-го числа</option>
+          <option value="31">Каждого месяца, 31-го числа</option>
           <option value="custom">Свой вариант</option>
         </select>
       </div>
@@ -975,13 +975,13 @@
           <option value="quarter">Раз в квартал</option>
           <option value="half_year">Раз в полгода</option>
           <option value="year">Ежегодно</option>
-          <option value="two_year">两Ежегодно</option>
+          <option value="two_year">Раз в два года</option>
           <option value="once">Единоразово / без срока действия</option>
           <option value="custom">Другой период</option>
         </select>
       </div>
       <div class="field hidden" id="subCycleCustomField">
-        <label for="subCycleCustom">Другой период说明</label>
+        <label for="subCycleCustom">Описание другого периода</label>
         <input type="text" id="subCycleCustom" placeholder="Например: два года / бессрочно">
       </div>
       <div class="field">
@@ -1028,13 +1028,13 @@
     <button type="button" class="btn-close-dialog" id="backupDialogClose" aria-label="Закрыть">&times;</button>
   </div>
   <div style="font-size:.88rem; color:var(--muted); margin-bottom:16px">
-    数据完全Сохранить在您的本地浏览器（localStorage）。导出文件可在其他设备或清除缓存后恢复。
+    Данные хранятся только в локальном браузере (localStorage). Экспортированный файл можно восстановить на другом устройстве или после очистки кеша.
   </div>
   <div class="field">
     <label>Экспорт резервной копии</label>
     <div style="display:flex; gap:10px">
       <button type="button" class="btn-sub-primary" style="flex:1" id="exportJsonFileBtn">Скачать JSON-файл</button>
-      <button type="button" class="btn-sub-secondary" style="flex:1" id="copyJsonTextBtn">Копировать备份到剪贴板</button>
+      <button type="button" class="btn-sub-secondary" style="flex:1" id="copyJsonTextBtn">Копировать резервную копию в буфер обмена</button>
     </div>
   </div>
 
@@ -1220,7 +1220,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
     if (!text) { return; }
     var done = function () {
       var b = $('copyBtn');
-      b.textContent = '已Копировать ✓';
+      b.textContent = 'Скопировано ✓';
       b.classList.add('copied');
       setTimeout(function () {
         b.textContent = 'Копировать';
@@ -1270,7 +1270,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
       renderSubscriptions();
       updateSubCountBadge();
     } catch (e) {
-      alert('Сохранить失败：浏览器存储空间不足或被禁用');
+      alert('Не удалось сохранить: хранилище браузера переполнено или отключено');
     }
   }
 
@@ -1371,7 +1371,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
     if (list.length === 0) {
       emptyEl.classList.remove('hidden');
       batchBar.classList.add('hidden');
-      $('subStats').innerHTML = '暂无Сохранено订阅';
+      $('subStats').innerHTML = 'Нет сохранённых подписок';
       return;
     }
 
@@ -1381,7 +1381,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
     var monthly = calcMonthlyCost(list);
     var statsHtml = 'Сохранено <strong>' + list.length + '</strong> подписок';
     if (monthly.count > 0) {
-      statsHtml += '<span class="cost-badge">мес.均开销约 ¥' + monthly.total.toFixed(2) + '</span>';
+      statsHtml += '<span class="cost-badge">Средние расходы в месяц: ¥' + monthly.total.toFixed(2) + '</span>';
     }
     $('subStats').innerHTML = statsHtml;
 
@@ -1401,12 +1401,12 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
       if (item.resetDay === 'custom' && item.resetCustom) {
         resetStr = item.resetCustom;
       } else if (item.resetDay && item.resetDay !== '') {
-        resetStr = '每мес. ' + item.resetDay + ' сброс';
+        resetStr = 'Сброс ежемесячно, день ' + item.resetDay';
       }
 
       var metaItems = [];
       if (item.expireDate) {
-        metaItems.push('<div class="meta-item"><span class="meta-k">📅 到период:</span> ' + escapeHtml(item.expireDate) + ' (' + exp.text + ')</div>');
+        metaItems.push('<div class="meta-item"><span class="meta-k">📅 Окончание:</span> ' + escapeHtml(item.expireDate) + ' (' + exp.text + ')</div>');
       }
       if (resetStr) {
         metaItems.push('<div class="meta-item"><span class="meta-k">🔄 Сброс:</span> ' + escapeHtml(resetStr) + '</div>');
@@ -1437,7 +1437,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
         '<div class="sub-card-footer">' +
           '<span class="sub-url-box" title="' + escapeHtml(item.url) + '">' + escapeHtml(item.url) + '</span>' +
           '<div class="sub-url-actions">' +
-            '<button type="button" class="btn-mini" data-action="copy">Копировать链接</button>' +
+            '<button type="button" class="btn-mini" data-action="copy">Копировать ссылку</button>' +
             '<button type="button" class="btn-mini" data-action="convert-single">Преобразовать в конфигурацию</button>' +
           '</div>' +
         '</div>';
@@ -1479,20 +1479,20 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
       item.enabled = btn.checked;
       saveSubscriptions(list);
     } else if (action === 'delete') {
-      if (confirm('确定要Удалить订阅「' + (item.name || 'эту подписку') + '」?')) {
+      if (confirm('Удалить подписку「' + (item.name || 'эту подписку') + '」?')) {
         var updated = list.filter(function (x) { return x.id !== id; });
         saveSubscriptions(updated);
-        showToast('已Удалить订阅');
+        showToast('Подписка удалена');
       }
     } else if (action === 'edit') {
       openSubDialog(item);
     } else if (action === 'copy') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(item.url).then(function () {
-          btn.textContent = '已Копировать ✓';
+          btn.textContent = 'Скопировано ✓';
           btn.classList.add('copied');
           setTimeout(function () {
-            btn.textContent = 'Копировать链接';
+            btn.textContent = 'Копировать ссылку';
             btn.classList.remove('copied');
           }, 1500);
         });
@@ -1503,7 +1503,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('链接已Копировать到剪贴板');
+        showToast('Ссылка скопирована в буфер обмена');
       }
     } else if (action === 'convert-single') {
       $('urls').value = item.url;
@@ -1522,7 +1522,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
       .filter(function (u) { return u && u.trim().length > 0; });
 
     if (!enabledUrls.length) {
-      alert('请先勾选至少一подписок');
+      alert('Сначала отметьте хотя бы одну подписку');
       return;
     }
 
@@ -1542,24 +1542,24 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
 
     if (!enabledUrls.length) {
       if (list.length === 0) {
-        if (confirm('订阅库目前为空，是否前往「Мои подписки」添加？')) {
+        if (confirm('Библиотека подписок пуста. Перейти в раздел「Мои подписки」添加？')) {
           switchTab('manage');
         }
       } else {
-        alert('订阅库中没有勾选启用的订阅，请在「Мои подписки」中勾选后导入。');
+        alert('В библиотеке нет отмеченных подписок. Отметьте нужные в разделе「Мои подписки」中勾选后导入。');
       }
       return;
     }
 
     $('urls').value = enabledUrls.join('\n');
     saveFormState();
-    showToast('已Импортировать из библиотеки ' + enabledUrls.length + ' подписок');
+    showToast('Импортировано из библиотеки: ' + enabledUrls.length + ' подписок');
   });
 
   $('saveUrlsToSubBtn').addEventListener('click', function () {
     var raw = $('urls').value.trim();
     if (!raw) {
-      alert('请先在上方输入框粘贴Ссылка подписки');
+      alert('Сначала вставьте ссылку подписки в поле выше');
       $('urls').focus();
       return;
     }
@@ -1628,7 +1628,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
     $('subCycleCustomField').classList.add('hidden');
 
     if (item && item.id) {
-      $('subDialogTitle').textContent = 'Изменить订阅';
+      $('subDialogTitle').textContent = 'Изменить подписку';
       $('subEditId').value = item.id;
       $('subName').value = item.name || '';
       $('subUrl').value = item.url || '';
@@ -1887,13 +1887,13 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
     var str = getBackupDataString();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(str).then(function () {
-        showToast('备份数据已Копировать到剪贴板');
+        showToast('Резервная копия скопирована в буфер обмена');
       });
     } else {
       $('importJsonArea').value = str;
       $('importJsonArea').select();
       document.execCommand('copy');
-      showToast('备份数据已Копировать');
+      showToast('Резервная копия скопирована');
     }
   });
 
