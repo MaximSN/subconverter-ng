@@ -1542,11 +1542,11 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
 
     if (!enabledUrls.length) {
       if (list.length === 0) {
-        if (confirm('Библиотека подписок пуста. Перейти в раздел「Мои подписки」添加？')) {
+        if (confirm('Библиотека подписок пуста. Перейти в раздел «Мои подписки» и добавить подписку?')) {
           switchTab('manage');
         }
       } else {
-        alert('В библиотеке нет отмеченных подписок. Отметьте нужные в разделе「Мои подписки」中勾选后导入。');
+        alert('В библиотеке нет отмеченных подписок. Отметьте нужные в разделе «Мои подписки» и повторите импорт.');
       }
       return;
     }
@@ -1962,7 +1962,7 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
 
     saveSubscriptions(finalList);
     backupDialog.close();
-    showToast('Успешно импортировано ' + incomingItems.length + ' подписок记录');
+    showToast('Успешно импортировано ' + incomingItems.length + ' подписок');
   });
 
   // Listen for storage events from other tabs
