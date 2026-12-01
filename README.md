@@ -2,7 +2,7 @@
 
 > 现代化的订阅转换工具 —— 用 Go 重写的 [subconverter](https://github.com/tindy2013/subconverter)，专注支持新协议与现代工程化标准。
 
-**简体中文** | [English](README.en.md)
+[Русская инструкция](README.ru.md) | 简体中文 | [English](README.en.md)
 
 [![GitHub Release](https://img.shields.io/github/v/release/Jungley8/subconverter-ng?color=blue)](https://github.com/Jungley8/subconverter-ng/releases)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/Jungley8/subconverter-ng)](go.mod)
